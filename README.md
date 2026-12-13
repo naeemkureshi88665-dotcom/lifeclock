@@ -1,40 +1,37 @@
-// README.md
-# ⏳ LifeStats
+# ⏳ LifeClock
 
-**Tumhari zindagi, numbers mein.** — Your life, measured in real time.
+**Your entire life, measured in real-time numbers.**
 
-Ek single-page app jo tumhe dikhata hai kitne din, saans, dhadkan, chand, khana — sab kuch ab tak ho chuka hai.
+LifeClock is a beautiful, privacy-first web app that shows you how many days, heartbeats, breaths, and full moons you've experienced since the day you were born. 
 
 ## ✨ Features
 
-- 🕐 **Live age counter** — seconds tak
-- 💓 **Heartbeats, breaths, blinks** — real-time estimates
-- 🌙 **Full moons seen** — chand kitne dekh liye
-- 🍽️ **Meals, sleeps, weekends** — sab counts
-- 📊 **Life progress bar** — avg lifespan ke hisaab se
-- 🗓️ **4,000-week grid** — tumhari zindagi ek nazar mein
-- 📸 **Share card** — PNG download, WhatsApp/Insta pe bhejo
-- 🔒 **100% private** — sab kuch browser mein, koi data server nahi
-- 📱 **PWA** — offline chalta hai, phone pe install karo
+- 🕐 **Live Age Counter:** Updates every second.
+- ❤️ **Real-time Stats:** Heartbeats, breaths, blinks, meals, and more.
+- 📊 **Life Progress Bar:** See your life progress based on average lifespan.
+- 🗓️ **4,000-Week Grid:** A visual representation of your entire life in weeks.
+- 📸 **Share Card:** Generate a beautiful PNG card to share on Instagram or WhatsApp.
+- 🔗 **Social Sharing:** Built-in buttons for WhatsApp, X, Facebook, LinkedIn, Reddit, and Telegram.
+- 🔒 **100% Private:** Everything runs in your browser. No data is ever sent to a server.
+- 📱 **PWA & Offline:** Install it on your phone and use it without the internet.
+- 🌌 **Cosmic UI:** Animated starfield background with glassmorphism design.
 
 ## 🚀 Live Demo
 
-https://<your-username>.github.io/lifestats/
+[Click here to see your life in numbers](https://naeemkureshi88665-dotcom.github.io/lifeclock/)
 
-## 🛠 Tech
+## 🛠 Tech Stack
 
-HTML · CSS · Vanilla JS · Canvas API · localStorage · PWA · GitHub Pages
+- HTML5 & CSS3 (Glassmorphism, CSS Grid, Keyframe animations)
+- Vanilla JavaScript (No frameworks, no libraries)
+- Canvas API (For the animated starfield and share cards)
+- PWA (Service Workers for offline support)
+- GitHub Pages (Hosting)
 
-## 🧠 Kaise chalta hai
+## 🧑‍💻 Run Locally
 
-1. Date of birth daalo
-2. Sab kuch localStorage mein save ho jaata hai — server par kuch nahi jaata
-3. Stats real-time update hote hain
-4. Share card Canvas se generate hota hai (image download)
-
-## 🤝 Contribute
-
-Naya stat add karna easy hai — `app.js` ke `calc()` function me ek line:
-
-```js
-myNewStat: Math.floor(days * SOMETHING),
+```bash
+git clone https://github.com/naeemkureshi88665-dotcom/lifeclock.git
+cd lifeclock
+# Open index.html directly or use a local server
+python3 -m http.server 8000
