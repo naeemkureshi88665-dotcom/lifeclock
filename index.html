@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LifeClock — Your Life in Numbers</title>
+  <meta name="description" content="See your entire life in real-time numbers. Heartbeats, breaths, full moons, meals — all live. 100% private, works offline.">
+  <meta name="theme-color" content="#050510">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LifeClock — Your Life in Numbers">
+  <meta property="og:description" content="See your entire life in real-time numbers. Heartbeats, breaths, full moons, meals — all live.">
+  <meta property="og:url" content="https://naeemkureshi88665-dotcom.github.io/lifeclock/">
+  <meta property="og:site_name" content="LifeClock">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LifeClock — Your Life in Numbers">
+  <meta name="twitter:description" content="See your entire life in real-time numbers.">
+</head>
+<body>
+  <canvas id="stars"></canvas>
+  <div id="app"></div>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+  </script>
+</body>
+</html>

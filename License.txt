@@ -1,0 +1,99 @@
+
+Now let me also think - should I add the 4 hatke alternatives at the end? Yes, briefly.
+
+Let me structure the response:
+
+1. Short intro - "samajh gaya, ye try karo"
+2. Quick list of 5 hatke ideas (1 line each)
+3. "Main ye pick kar raha hoon: LifeStats" - reasons
+4. Complete code (all files)
+5. Deploy steps
+6. Next steps / alternatives
+
+Actually, I realize I should be more concise. Let me trim.
+
+Also should double check: the share card canvas - text positioning might have issues with measureText. Let me simplify or accept minor overlap. Let me just simplify the share card to avoid bugs.
+
+Actually let me keep the share card simpler - just show big number + 3 stats, avoid measureText complexity.
+
+Let me revise shareCard:
+
+```js
+function shareCard() {
+  const d = calc();
+  const canvas = document.createElement('canvas');
+  const W = 1080, H = 1080;
+  canvas.width = W;
+  canvas.height = H;
+  const ctx = canvas.getContext('2d');
+
+  // Gradient background
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, '#ff4d6d');
+  grad.addColorStop(1, '#7c3aed');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  // Dark overlay
+  ctx.fillStyle = 'rgba(10,10,15,0.6)';
+  ctx.fillRect(60, 60, W - 120, H - 120);
+
+  ctx.textAlign = 'center';
+
+  // Title
+  ctx.fillStyle = '#fff';
+  ctx.font = 'bold 56px -apple-system, system-ui, sans-serif';
+  ctx.fillText('LifeStats', W / 2, 180);
+
+  // Subtitle
+  ctx.fillStyle = '#999';
+  ctx.font = '32px -apple-system, system-ui, sans-serif';
+  ctx.fillText('I have been alive for', W / 2, 270);
+
+  // Big number
+  ctx.fillStyle = '#ff4d6d';
+  ctx.font = 'bold 130px -apple-system, system-ui, sans-serif';
+  ctx.fillText(fmt(d.days), W / 2, 410);
+  ctx.fillStyle = '#fff';
+  ctx.font = '48px -apple-system, system-ui, sans-serif';
+  ctx.fillText('days', W / 2, 480);
+
+  // Stats list
+  ctx.textAlign = 'left';
+  const lines = [
+    ['❤️', 'Heartbeats', fmt(d.heartbeats)],
+    ['🌬️', 'Breaths', fmt(d.breaths)],
+    ['🌙', 'Full moons', fmt(d.fullMoons)],
+    ['🍽️', 'Meals', fmt(d.meals)],
+    ['😴', 'Sleeps', fmt(d.sleeps)],
+  ];
+  lines.forEach((l, i) => {
+    const y = 600 + i * 80;
+    ctx.font = '44px -apple-system, system-ui, sans-serif';
+    ctx.fillStyle = '#fff';
+    ctx.fillText(l[0], 130, y);
+    ctx.fillStyle = '#999';
+    ctx.font = '32px -apple-system, system-ui, sans-serif';
+    ctx.fillText(l[1], 200, y);
+    ctx.fillStyle = '#ff4d6d';
+    ctx.font = 'bold 44px -apple-system, system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(l[2], W - 130, y);
+    ctx.textAlign = 'left';
+  });
+
+  // Footer
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#666';
+  ctx.font = '28px -apple-system, system-ui, sans-serif';
+  ctx.fillText('meri zindagi, numbers mein', W / 2, H - 100);
+
+  canvas.toBlob((blob) => {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'life-stats.png';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+}

@@ -1,0 +1,8 @@
+{
+  "name": "LifeClock — Your Life in Numbers",
+  "short_name": "LifeClock",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050510",
+  "theme_color": "#ff2d75"
+}
